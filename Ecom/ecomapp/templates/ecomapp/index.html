@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'ecomapp/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playwrite+US+Modern:wght@100..400&display=swap" rel="stylesheet">
+    <link rel="icon" href="{% static 'ecomapp/src/favicon.ico' %}">
+    <body data-logged-in="{% if user.is_authenticated %}true{% else %}false{% endif %}">
+
+    <title>Ecommerce</title>
+</head>
+<body>
+    <section id="header">
+        <a href="{% url "index" %}"><img src="{% static 'ecomapp/src/logo.png' %}"  class="logo" alt=""></a>
+        <div>
+            <ul id="navbar">
+                <li><a class="active" href="#">Home</a></li>
+                <li><a href="#product1">Shop</a></li>
+                <li><a href="#footer">Contact Us</a></li>
+                <li>
+                <li>
+                    <a href="{% url 'cart' %}" class="cart">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                </li>
+                </li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'dashboard' %}">My Products</a></li>
+                    <li><a href="{% url 'users:logout' %}">Logout</a></li>
+                    <li>
+                        <a href="{% url "dashboard" %}" style="color:#088178;">
+                            Hi, {{ user.username }}
+                        </a>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'users:login' %}">Login</a></li>
+                    <li><a href="{% url 'users:signup' %}">Sign Up</a></li>
+                {% endif %}
+                <a href="" class="close"><i class="far fa-times"></i></a>
+            </ul>
+        </div> 
+        <div id="mobile">
+            <a href="cart.html"><i class="fas fa-shopping-bag" style="font-size: 16px;"></i></a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+    <section id="hero">
+        <h4>Trade-in-Offer</h4>
+        <h2>Super Value Deal</h2>
+        <h1>On All Proucts</h1>
+        <p>Save more with cupons & up to 70% off!</p>
+        <button>Shop Now</button>
+    </section>
+    <section id="feature" class="section-p1">
+        <div class="fe-box">
+            <i class="fas fa-shipping-fast" style="font-size: 40px; color: #088178;"></i>
+            <h6>Free Shipping</h6>
+        </div>
+        <div class="fe-box">
+            <i class="fas fa-mouse" style="font-size: 40px; color: #088178;"></i>
+            <h6>Online Order</h6>
+        </div>
+        <div class="fe-box">
+            <i class="fas fa-piggy-bank" style="font-size: 40px; color: #088178;"></i>
+            <h6>Save Money</h6>
+        </div>
+        <div class="fe-box">
+            <i class="fas fa-gift" style="font-size: 40px; color: #088178;"></i>
+            <h6>Promotions</h6>
+        </div>
+        <div class="fe-box">
+            <i class="fas fa-smile" style="font-size: 40px; color: #088178;"></i>
+            <h6>Happy Sell</h6>
+        </div>
+        <div class="fe-box">
+            <i class="fas fa-headset" style="font-size: 40px; color: #088178;"></i>
+            <h6>F24/7 Support</h6>
+        </div>
+    </section>
+
+    <section id="product1" class="section-p1">
+        <h2>Featured Products</h2>
+        <p>Summer Collection New Modern Design</p>
+        <div class="pro-container">
+            {% for prod in prod_list %}
+            <div class="pro">
+                {% if prod.image %}
+                <img src="{{ prod.image.url }}" alt="{{ prod.prod_name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/200?text=Product+Image" alt="{{ prod.prod_name }}">
+                {% endif %}
+                <div class="des">
+                    <span>{{ prod.prod_rate }}</span>
+                    <h5>{{ prod.prod_name }}</h5>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <h4 style="color: #088178;">${{ prod.price }}</h4>
+                </div>
+                <a href="{% url 'product_detail' prod.id %}" class="cart">
+                    <i class="fas fa-shopping-cart" style="font-size: 20px;"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <section id="banner" class="section-m1"> 
+        <h4>Repair Service</h4>
+        <h2>Up to <span>70% Off</span>- All t-Shirts & Accessories</h2>
+        <button class="banner-btn">Explore More</button>
+
+    </section>
+
+    <section id="product1" class="section-p1">
+        <h2>New Arrival</h2>
+        <p>Summer Collection New Modern Design</p>
+        <div class="pro-container">
+            {% for prod in prod_list %}
+            <div class="pro">
+                {% if prod.image %}
+                <img src="{{ prod.image.url }}" alt="{{ prod.prod_name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/200?text=Product+Image" alt="{{ prod.prod_name }}">
+                {% endif %}
+                <div class="des">
+                    <span>{{ prod.prod_rate }}</span>
+                    <h5>{{ prod.prod_name }}</h5>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <h4 style="color: #088178;">${{ prod.price }}</h4>
+                </div>
+                <a href="{% url 'product_detail' prod.id %}" class="cart">
+                    <i class="fas fa-shopping-cart" style="font-size: 20px;"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <section id="sm-banner" class="section-p1">
+        <div class="banner-box1">
+            <h4>Crazy deals</h4>
+            <h2>Buy 1 Get 1 Free</h2>
+            <span>The Best Classic is on the sale at cara</span>
+            <button class="btn-banner-end">Learn More</button>
+        </div>
+        <div class="banner-box2">
+            <h4>Spring/Summer</h4>
+            <h2>Upcoming Season</h2>
+            <span>The Best Classic dress is on Sale</span>
+            <button class="btn-banner-end">Learn More</button>
+        </div>
+
+    </section>
+    <section id="banner3">
+        <div class="banner-box">
+            <h2>Seasonal Sale</h2>
+            <h3>Winter Collection -50% OFF</h3>
+        </div>
+        <div class="banner-box banner-box2">
+            <h2>Seasonal Sale</h2>
+            <h3>Winter Collection -50% OFF</h3>
+        </div>
+        <div class="banner-box banner-box3">
+            <h2>Seasonal Sale</h2>
+            <h3>Winter Collection -50% OFF</h3>
+        </div>
+
+    </section>
+    <section id="newsletter" class="section-p1 section-m1">
+        <div class="newstext">
+            <h4>SignUp for newsletter</h4>
+            <p>Get E-mail updates about our laest shop and <span>special offers </span> </p>
+        </div>
+        <div class="form">
+            <input type="text" name="" id="" placeholder="Your Emial Here">
+            <button class="banner-btn">Sign Up</button>
+        </div>
+    </section>
+   <footer id="footer">
+    <div class="footer-top container">
+        <div class="col">
+            <img class="logo" src="{% static 'ecomapp/src/logo.png' %}" alt="">
+
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> 562 Wellington Road, Street 32, San Francisco</p>
+            <p><strong>Phone:</strong> +01 2222 365 / (+91) 01 2345 6789</p>
+            <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+
+            <div class="follow">
+                <h4>Follow us</h4>
+                <div class="icon">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-pinterest-p"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="#">About us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+
+            <div class="col install">
+                <h4>Install App</h4>
+                <p>From App Store or Google Play</p>
+
+                <div class="row">
+                    <img src="{% static 'ecomapp/src/pay/app.jpg' %}" alt="">
+                    <img src="{% static 'ecomapp/src/pay/play.jpg' %}" alt="">
+                </div>
+
+                <p>Secured Payment Gateways</p>
+                <img src="{% static 'ecomapp/src/pay/pay.png' %}" alt="">
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2021, Tech2 etc - HTML CSS Ecommerce Template</p>
+        </div>
+    </footer>
+    <script src="{% static 'ecomapp/script.js' %}"></script>
+</body>
+</html>

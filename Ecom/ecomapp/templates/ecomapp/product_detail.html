@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.prod_name }}</title>
+
+    <link rel="stylesheet" href="{% static 'ecomapp/style.css' %}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background: #333;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .navbar h1 {
+            color: white;
+            font-size: 24px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #667eea;
+        }
+
+        .product-detail {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-detail img {
+            width: 450px;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .product-info h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .product-info h2 {
+            color: #088178;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .product-info p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .buy-btn {
+            background: #088178;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #067067;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #088178;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <a href="{% url 'index' %}" class="back-btn">← Back to Shop</a>
+
+        <div class="product-detail">
+            <div>
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.prod_name }}">
+                {% endif %}
+            </div>
+
+            <div class="product-info">
+                <h1>{{ product.prod_name }}</h1>
+                <h2>${{ product.price }}</h2>
+                <h4>Rating: {{ product.prod_rate }}</h4>
+                <br>
+                <p>{{ product.prod_desc }}</p>
+                <a href="{% url 'add_to_cart' product.id %}" class="buy-btn">
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
